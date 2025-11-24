@@ -1,0 +1,168 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="HRIS_BTHModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="bio_manager_transaction_log">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="bio_location" Type="varchar" MaxLength="500" />
+          <Property Name="bio_port" Type="varchar" MaxLength="255" />
+          <Property Name="machine_number" Type="varchar" MaxLength="255" />
+          <Property Name="ip_address" Type="varchar" MaxLength="100" />
+          <Property Name="trans_type" Type="varchar" MaxLength="255" />
+          <Property Name="transaction_desr" Type="varchar" MaxLength="1000" />
+          <Property Name="transaction_status" Type="varchar" MaxLength="255" />
+          <Property Name="exec_start" Type="datetime" />
+          <Property Name="exec_end" Type="datetime" />
+        </EntityType>
+        <EntityType Name="prcmonitor_tbl">
+          <Key>
+            <PropertyRef Name="prc_nbr" />
+          </Key>
+          <Property Name="prc_nbr" Type="bigint" Nullable="false" />
+          <Property Name="prc_id" Type="varchar" MaxLength="15" />
+          <Property Name="prc_dttm_begin" Type="datetime" />
+          <Property Name="prc_dttm_end" Type="datetime" />
+          <Property Name="prc_runby_user_id" Type="varchar" MaxLength="30" />
+          <Property Name="prc_parameters" Type="varchar" MaxLength="500" />
+          <Property Name="prc_status" Type="varchar" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="processmonitor_tbl">
+          <Key>
+            <PropertyRef Name="prc_nbr" />
+          </Key>
+          <Property Name="prc_nbr" Type="bigint" Nullable="false" />
+          <Property Name="prc_id" Type="varchar" MaxLength="15" />
+          <Property Name="prc_dttm_begin" Type="datetime" />
+          <Property Name="prc_dttm_end" Type="datetime" />
+          <Property Name="prc_runby_user_id" Type="varchar" MaxLength="30" />
+          <Property Name="prc_status" Type="varchar" MaxLength="1" />
+        </EntityType>
+        <EntityContainer Name="HRIS_BTHModelStoreContainer">
+          <EntitySet Name="bio_manager_transaction_log" EntityType="Self.bio_manager_transaction_log" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="prcmonitor_tbl" EntityType="Self.prcmonitor_tbl" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="processmonitor_tbl" EntityType="Self.processmonitor_tbl" Schema="dbo" store:Type="Tables" />
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="HRIS_BTHModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="processmonitor_tbl">
+          <Key>
+            <PropertyRef Name="prc_nbr" />
+          </Key>
+          <Property Name="prc_nbr" Type="Int64" Nullable="false" />
+          <Property Name="prc_id" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="prc_dttm_begin" Type="DateTime" Precision="3" />
+          <Property Name="prc_dttm_end" Type="DateTime" Precision="3" />
+          <Property Name="prc_runby_user_id" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="prc_status" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityContainer Name="HRIS_BTHEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="processmonitor_tbl" EntityType="Self.processmonitor_tbl" />
+          <EntitySet Name="prcmonitor_tbl" EntityType="HRIS_BTHModel.prcmonitor_tbl" />
+          <EntitySet Name="bio_manager_transaction_log" EntityType="HRIS_BTHModel.bio_manager_transaction_log" />
+        </EntityContainer>
+        <EntityType Name="prcmonitor_tbl">
+          <Key>
+            <PropertyRef Name="prc_nbr" />
+          </Key>
+          <Property Name="prc_nbr" Type="Int64" Nullable="false" />
+          <Property Name="prc_id" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="prc_dttm_begin" Type="DateTime" Precision="3" />
+          <Property Name="prc_dttm_end" Type="DateTime" Precision="3" />
+          <Property Name="prc_runby_user_id" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="prc_parameters" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="prc_status" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="bio_manager_transaction_log">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="bio_location" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="bio_port" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="machine_number" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="ip_address" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="trans_type" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="transaction_desr" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="transaction_status" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="exec_start" Type="DateTime" Precision="3" />
+          <Property Name="exec_end" Type="DateTime" Precision="3" />
+        </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="HRIS_BTHModelStoreContainer" CdmEntityContainer="HRIS_BTHEntities">
+          <EntitySetMapping Name="processmonitor_tbl">
+            <EntityTypeMapping TypeName="HRIS_BTHModel.processmonitor_tbl">
+              <MappingFragment StoreEntitySet="processmonitor_tbl">
+                <ScalarProperty Name="prc_nbr" ColumnName="prc_nbr" />
+                <ScalarProperty Name="prc_id" ColumnName="prc_id" />
+                <ScalarProperty Name="prc_dttm_begin" ColumnName="prc_dttm_begin" />
+                <ScalarProperty Name="prc_dttm_end" ColumnName="prc_dttm_end" />
+                <ScalarProperty Name="prc_runby_user_id" ColumnName="prc_runby_user_id" />
+                <ScalarProperty Name="prc_status" ColumnName="prc_status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="prcmonitor_tbl">
+            <EntityTypeMapping TypeName="HRIS_BTHModel.prcmonitor_tbl">
+              <MappingFragment StoreEntitySet="prcmonitor_tbl">
+                <ScalarProperty Name="prc_status" ColumnName="prc_status" />
+                <ScalarProperty Name="prc_parameters" ColumnName="prc_parameters" />
+                <ScalarProperty Name="prc_runby_user_id" ColumnName="prc_runby_user_id" />
+                <ScalarProperty Name="prc_dttm_end" ColumnName="prc_dttm_end" />
+                <ScalarProperty Name="prc_dttm_begin" ColumnName="prc_dttm_begin" />
+                <ScalarProperty Name="prc_id" ColumnName="prc_id" />
+                <ScalarProperty Name="prc_nbr" ColumnName="prc_nbr" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="bio_manager_transaction_log">
+            <EntityTypeMapping TypeName="HRIS_BTHModel.bio_manager_transaction_log">
+              <MappingFragment StoreEntitySet="bio_manager_transaction_log">
+                <ScalarProperty Name="exec_end" ColumnName="exec_end" />
+                <ScalarProperty Name="exec_start" ColumnName="exec_start" />
+                <ScalarProperty Name="transaction_status" ColumnName="transaction_status" />
+                <ScalarProperty Name="transaction_desr" ColumnName="transaction_desr" />
+                <ScalarProperty Name="trans_type" ColumnName="trans_type" />
+                <ScalarProperty Name="ip_address" ColumnName="ip_address" />
+                <ScalarProperty Name="machine_number" ColumnName="machine_number" />
+                <ScalarProperty Name="bio_port" ColumnName="bio_port" />
+                <ScalarProperty Name="bio_location" ColumnName="bio_location" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

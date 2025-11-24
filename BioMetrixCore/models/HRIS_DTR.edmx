@@ -1,0 +1,246 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="HRIS_DTRModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'HRIS_DTR.dbo.bio_machine_info_tbl' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="bio_machine_info_tbl">
+          <Key>
+            <PropertyRef Name="MachineNumber" />
+          </Key>
+          <Property Name="MachineNumber" Type="int" Nullable="false" />
+          <Property Name="ip_address" Type="varchar" MaxLength="20" />
+          <Property Name="port_number" Type="int" />
+          <Property Name="bio_location" Type="varchar" MaxLength="255" />
+          <Property Name="mac_address" Type="varchar" MaxLength="50" />
+          <Property Name="bio_status" Type="int" />
+          <Property Name="extract_type" Type="int" />
+        </EntityType>
+        <EntityType Name="dtr_bio_extract2">
+          <Key>
+            <PropertyRef Name="empl_id" />
+            <PropertyRef Name="bio_date" />
+            <PropertyRef Name="bio_time" />
+          </Key>
+          <Property Name="empl_id" Type="varchar" MaxLength="8" Nullable="false" />
+          <Property Name="bio_date" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="bio_time" Type="varchar" MaxLength="8" Nullable="false" />
+          <Property Name="bio_terminal" Type="varchar" MaxLength="3" />
+          <Property Name="bio_etype" Type="varchar" MaxLength="10" />
+          <Property Name="bio_filler1" Type="varchar" MaxLength="2" />
+          <Property Name="bio_filler2" Type="varchar" MaxLength="5" />
+          <Property Name="process_nbr" Type="bigint" />
+          <Property Name="uploaded_by" Type="varchar" MaxLength="30" />
+          <Property Name="uploaded_dttm" Type="datetime" />
+        </EntityType>
+        <Function Name="sp_process_biodata_2dtr_stg_in2" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="p_process_nbr" Type="bigint" Mode="In" />
+          <Parameter Name="p_user_id" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_process_biodata_2dtr_stg_out2" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="p_process_nbr" Type="bigint" Mode="In" />
+          <Parameter Name="p_user_id" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_process_biodata_2dtr_stg_shift2" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="p_process_nbr" Type="bigint" Mode="In" />
+          <Parameter Name="p_user_id" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_process_biodata_2dtr_stg2" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="p_process_nbr" Type="bigint" Mode="In" />
+          <Parameter Name="p_user_id" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_process_biodata_2dtr_stg2_wrapper" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="par_process_nbr" Type="int" Mode="In" />
+          <Parameter Name="par_user_id" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="sp_process_dtr_entries_shift" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="process_nbr" Type="bigint" Mode="In" />
+          <Parameter Name="user_id" Type="varchar" Mode="In" />
+        </Function>
+        <EntityContainer Name="HRIS_DTRModelStoreContainer">
+          <EntitySet Name="dtr_bio_extract2" EntityType="Self.dtr_bio_extract2" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="bio_machine_info_tbl" EntityType="Self.bio_machine_info_tbl" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [bio_machine_info_tbl].[MachineNumber] AS [MachineNumber], 
+    [bio_machine_info_tbl].[ip_address] AS [ip_address], 
+    [bio_machine_info_tbl].[port_number] AS [port_number], 
+    [bio_machine_info_tbl].[bio_location] AS [bio_location], 
+    [bio_machine_info_tbl].[mac_address] AS [mac_address], 
+    [bio_machine_info_tbl].[bio_status] AS [bio_status], 
+    [bio_machine_info_tbl].[extract_type] AS [extract_type]
+    FROM [dbo].[bio_machine_info_tbl] AS [bio_machine_info_tbl]</DefiningQuery>
+          </EntitySet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="HRIS_DTRModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="HRIS_DTREntities" annotation:LazyLoadingEnabled="true" >
+          <EntitySet Name="bio_machine_info_tbl" EntityType="HRIS_DTRModel.bio_machine_info_tbl" />
+          <EntitySet Name="dtr_bio_extract2" EntityType="HRIS_DTRModel.dtr_bio_extract2" />
+          <FunctionImport Name="sp_process_biodata_2dtr_stg2" ReturnType="Collection(HRIS_DTRModel.sp_process_biodata_2dtr_stg2_Result)">
+            <Parameter Name="p_process_nbr" Mode="In" Type="Int64" />
+            <Parameter Name="p_user_id" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_process_biodata_2dtr_stg_in2" ReturnType="Collection(HRIS_DTRModel.sp_process_biodata_2dtr_stg_in2_Result)">
+            <Parameter Name="p_process_nbr" Mode="In" Type="Int64" />
+            <Parameter Name="p_user_id" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_process_biodata_2dtr_stg_out2" ReturnType="Collection(HRIS_DTRModel.sp_process_biodata_2dtr_stg_out2_Result)">
+            <Parameter Name="p_process_nbr" Mode="In" Type="Int64" />
+            <Parameter Name="p_user_id" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_process_biodata_2dtr_stg_shift2" ReturnType="Collection(HRIS_DTRModel.sp_process_biodata_2dtr_stg_shift2_Result)">
+            <Parameter Name="p_process_nbr" Mode="In" Type="Int64" />
+            <Parameter Name="p_user_id" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_process_dtr_entries_shift">
+            <Parameter Name="process_nbr" Mode="In" Type="Int64" />
+            <Parameter Name="user_id" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_process_biodata_2dtr_stg2_wrapper">
+            <Parameter Name="par_process_nbr" Mode="In" Type="Int32" />
+            <Parameter Name="par_user_id" Mode="In" Type="String" />
+          </FunctionImport>
+        </EntityContainer>
+        <EntityType Name="bio_machine_info_tbl">
+          <Key>
+            <PropertyRef Name="MachineNumber" />
+          </Key>
+          <Property Name="MachineNumber" Type="Int32" Nullable="false" />
+          <Property Name="ip_address" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="port_number" Type="Int32" />
+          <Property Name="bio_location" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="mac_address" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="bio_status" Type="Int32" />
+          <Property Name="extract_type" Type="Int32" />
+        </EntityType>
+        <EntityType Name="dtr_bio_extract2">
+          <Key>
+            <PropertyRef Name="empl_id" />
+            <PropertyRef Name="bio_date" />
+            <PropertyRef Name="bio_time" />
+          </Key>
+          <Property Name="empl_id" Type="String" Nullable="false" MaxLength="8" FixedLength="false" Unicode="false" />
+          <Property Name="bio_date" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="bio_time" Type="String" Nullable="false" MaxLength="8" FixedLength="false" Unicode="false" />
+          <Property Name="bio_terminal" Type="String" MaxLength="3" FixedLength="false" Unicode="false" />
+          <Property Name="bio_etype" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="bio_filler1" Type="String" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Name="bio_filler2" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="process_nbr" Type="Int64" />
+          <Property Name="uploaded_by" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="uploaded_dttm" Type="DateTime" Precision="3" />
+        </EntityType>
+        <ComplexType Name="sp_process_biodata_2dtr_stg2_Result">
+          <Property Type="String" Name="result_value" Nullable="true" MaxLength="1" />
+          <Property Type="String" Name="result_value_descr" Nullable="true" MaxLength="150" />
+        </ComplexType>
+        <ComplexType Name="sp_process_biodata_2dtr_stg_in2_Result">
+          <Property Type="String" Name="result_value" Nullable="true" MaxLength="1" />
+          <Property Type="String" Name="result_value_descr" Nullable="true" MaxLength="150" />
+        </ComplexType>
+        <ComplexType Name="sp_process_biodata_2dtr_stg_out2_Result">
+          <Property Type="String" Name="result_value" Nullable="true" MaxLength="1" />
+          <Property Type="String" Name="result_value_descr" Nullable="true" MaxLength="150" />
+        </ComplexType>
+        <ComplexType Name="sp_process_biodata_2dtr_stg_shift2_Result">
+          <Property Type="String" Name="result_value" Nullable="true" MaxLength="1" />
+          <Property Type="String" Name="result_value_descr" Nullable="true" MaxLength="150" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="HRIS_DTRModelStoreContainer" CdmEntityContainer="HRIS_DTREntities" >
+          <EntitySetMapping Name="bio_machine_info_tbl">
+            <EntityTypeMapping TypeName="HRIS_DTRModel.bio_machine_info_tbl">
+              <MappingFragment StoreEntitySet="bio_machine_info_tbl">
+                <ScalarProperty Name="extract_type" ColumnName="extract_type" />
+                <ScalarProperty Name="bio_status" ColumnName="bio_status" />
+                <ScalarProperty Name="mac_address" ColumnName="mac_address" />
+                <ScalarProperty Name="bio_location" ColumnName="bio_location" />
+                <ScalarProperty Name="port_number" ColumnName="port_number" />
+                <ScalarProperty Name="ip_address" ColumnName="ip_address" />
+                <ScalarProperty Name="MachineNumber" ColumnName="MachineNumber" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="dtr_bio_extract2">
+            <EntityTypeMapping TypeName="HRIS_DTRModel.dtr_bio_extract2">
+              <MappingFragment StoreEntitySet="dtr_bio_extract2">
+                <ScalarProperty Name="uploaded_dttm" ColumnName="uploaded_dttm" />
+                <ScalarProperty Name="uploaded_by" ColumnName="uploaded_by" />
+                <ScalarProperty Name="process_nbr" ColumnName="process_nbr" />
+                <ScalarProperty Name="bio_filler2" ColumnName="bio_filler2" />
+                <ScalarProperty Name="bio_filler1" ColumnName="bio_filler1" />
+                <ScalarProperty Name="bio_etype" ColumnName="bio_etype" />
+                <ScalarProperty Name="bio_terminal" ColumnName="bio_terminal" />
+                <ScalarProperty Name="bio_time" ColumnName="bio_time" />
+                <ScalarProperty Name="bio_date" ColumnName="bio_date" />
+                <ScalarProperty Name="empl_id" ColumnName="empl_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="sp_process_biodata_2dtr_stg2" FunctionName="HRIS_DTRModel.Store.sp_process_biodata_2dtr_stg2">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="HRIS_DTRModel.sp_process_biodata_2dtr_stg2_Result">
+                <ScalarProperty Name="result_value" ColumnName="result_value" />
+                <ScalarProperty Name="result_value_descr" ColumnName="result_value_descr" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_process_biodata_2dtr_stg_in2" FunctionName="HRIS_DTRModel.Store.sp_process_biodata_2dtr_stg_in2">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="HRIS_DTRModel.sp_process_biodata_2dtr_stg_in2_Result">
+                <ScalarProperty Name="result_value" ColumnName="result_value" />
+                <ScalarProperty Name="result_value_descr" ColumnName="result_value_descr" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_process_biodata_2dtr_stg_out2" FunctionName="HRIS_DTRModel.Store.sp_process_biodata_2dtr_stg_out2">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="HRIS_DTRModel.sp_process_biodata_2dtr_stg_out2_Result">
+                <ScalarProperty Name="result_value" ColumnName="result_value" />
+                <ScalarProperty Name="result_value_descr" ColumnName="result_value_descr" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_process_biodata_2dtr_stg_shift2" FunctionName="HRIS_DTRModel.Store.sp_process_biodata_2dtr_stg_shift2">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="HRIS_DTRModel.sp_process_biodata_2dtr_stg_shift2_Result">
+                <ScalarProperty Name="result_value" ColumnName="result_value" />
+                <ScalarProperty Name="result_value_descr" ColumnName="result_value_descr" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_process_dtr_entries_shift" FunctionName="HRIS_DTRModel.Store.sp_process_dtr_entries_shift" />
+          <FunctionImportMapping FunctionImportName="sp_process_biodata_2dtr_stg2_wrapper" FunctionName="HRIS_DTRModel.Store.sp_process_biodata_2dtr_stg2_wrapper" />
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
